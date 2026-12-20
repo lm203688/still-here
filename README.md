@@ -87,11 +87,13 @@ assets/                  Icon, Lato fonts (OFL), generated WAV cues
 - Apple Team: `98KA35Y747`
 - Version 1.0 (Build 1), minimum iOS 16.0, Xcode 27 / iOS 27 SDK, portrait iPhone + iPad
 - Paid US$2.99; all territories except mainland China; English only
-- Proposed GitHub repo/Pages: `https://github.com/lm203688/still-here` → `https://lm203688.github.io/still-here/`
+- GitHub repo: `https://github.com/lm203688/still-here`
+- GitHub Pages: `https://lm203688.github.io/still-here/` (`privacy.html`, `support.html`)
+- App Store Connect App Apple ID: `6849969251` (public URL after release: `https://apps.apple.com/app/id6849969251`)
 
 ## Status
 
-Content, tests, stills, store frames, pages, docs, and iOS export preset are complete. GitHub push/Pages, the iOS archive/upload workflow, ASC App record, metadata/privacy/availability/screenshots, Build 1 upload, and review submission have **not** been performed yet; see `APP_STORE_METADATA.md` section 7 for the exact remaining checklist.
+Content, tests, stills, store frames, pages, docs, CI, GitHub Pages, the Xcode 27 signed archive workflow, ASC metadata/privacy/availability/screenshots, Build 1, and App Review submission are complete. Version 1.0 / Build 1 was submitted on 2026-12-20T21:21:05Z and is **WAITING_FOR_REVIEW**. See `APP_STORE_METADATA.md` section 7 for the recorded IDs and checklist.
 
 ## Disclaimer
 

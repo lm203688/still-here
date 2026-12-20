@@ -9,10 +9,10 @@ Bundle ID `com.lixing.echoes.stillhere` · SKU `ECHOESSTILLHERE001` · Apple Tea
 ## 1. Store listing
 
 - **App Name (30):** `Echoes: Still Here` (18)
-- **Subtitle (30):** `A Gentle Memory Anchor Puzzle` (27)
+- **Subtitle (30):** `A Gentle Memory Anchor Puzzle` (29)
 - **Promotional Text (170):**
-  `Read a small clue. Tap the next everyday object. Thread the day back together in a calm, fully offline puzzle with no timer and no fail.` (137)
-- **Keywords (100):** `memory,puzzle,relaxing,gentle,story,rose,calm,offline,no ads,cozy,family,anchor` (85)
+  `Read a small clue. Tap the next everyday object. Thread the day back together in a calm, fully offline puzzle with no timer and no fail.` (136)
+- **Keywords (100):** `memory,puzzle,relaxing,gentle,story,rose,calm,offline,no ads,cozy,family,anchor` (79)
 - **Primary Category:** Games > Puzzle
 - **Secondary Category:** Games > Casual
 - **Age Rating target:** 4+ (final rating comes from the App Store Connect questionnaire; answer all content items None/false — no violence, profanity, horror, gambling, contests, user-generated content, advertising, or unrestricted web access).
@@ -173,12 +173,22 @@ All six store frames for each family are composed from real in-game captures at 
 - [x] English landing, privacy, support pages and local docs.
 - [x] iOS-only export preset.
 - [x] Godot test + three-size screenshot + store-frame CI workflow (`.github/workflows/ci.yml`), locally mirrored check.
-- [ ] Create GitHub repo `lm203688/still-here`, push, enable GitHub Pages, verify 3 URLs return 200.
-- [ ] Add Xcode 27 / iOS 27 SDK archive-and-upload workflow (followdeck-ios pattern).
-- [ ] Create ASC App record (web-only): bundle `com.lixing.echoes.stillhere`, SKU `ECHOESSTILLHERE001`, name `Echoes: Still Here`.
-- [ ] Fill metadata, price $2.99, availability (exclude mainland China), App Privacy (Data Not Collected), age questionnaire, screenshots.
-- [ ] Archive/upload Build 1 and wait for processing.
-- [ ] Create `appStoreReviewDetail`, attach build to version 1.0, submit with `reviewSubmissions`.
-- [ ] Verify `READY_FOR_SALE` and public App Store URL.
+- [x] Create GitHub repo `lm203688/still-here`, push, enable GitHub Pages, verify 3 URLs return 200.
+  - Repo: `https://github.com/lm203688/still-here` (main `95a8cdf`); Pages: `https://lm203688.github.io/still-here/`, `/privacy.html`, `/support.html` — all HTTP 200.
+  - GitHub CI run `50678299640` success (rules, playthrough, three-size stills, store frames); Pages run `50678306531` success.
+- [x] Add Xcode 27 / iOS 27 SDK archive-and-upload workflow (followdeck-ios pattern).
+  - `lm203688/followdeck-ios/.github/workflows/stillhere-ios-archive.yml`; dry run `50680188532` success; signed upload run `50680845333` success (Xcode 27 / iOS 27 SDK, Godot 4.8).
+- [x] Create ASC App record (web-only): bundle `com.lixing.echoes.stillhere`, SKU `ECHOESSTILLHERE001`, name `Echoes: Still Here`.
+  - App Apple ID `6849969251`; bundle resource `CS96G44A3D`; version 1.0 ID `1a498f77-7272-4736-a3be-0cace5c5e03b`.
+- [x] Fill metadata, price $2.99, availability (exclude mainland China), App Privacy (Data Not Collected), age questionnaire, screenshots.
+  - VLOC `1d3e780d-50cb-483b-b3dd-d0fa7b0610f8`; appInfo `6965a736-d1d3-499d-8893-ef830efebf70`; appInfo localization `fca2c1b8-7f38-412b-aa69-304d3972405e`; review detail `7ece6219-b915-48f5-97e7-1666a7055e93`.
+  - Price point `eyJzIjoiNjg0OTk2OTI1MSIsInQiOiJVU0EiLCJwIjoiMTAwMzYifQ` → readback US$2.99; primary category `GAMES`; age questionnaire all None/false.
+  - Privacy published in ASC web ("Data Not Collected"); availability 175 territories total, 174 available, mainland China `CHN` off.
+  - Screenshot sets: iPhone `b24da235-0d18-4463-8c10-f75b88383ab9` (6 × `APP_IPHONE_67`), iPad `be4f864d-24f8-4bb3-ad6d-3471314511d4` (6 × `APP_IPAD_PRO_3GEN_129`) — all 12 `COMPLETE`.
+- [x] Archive/upload Build 1 and wait for processing.
+  - Build ID `6985e5a8-2470-416c-998f-b3f63cf87d76`, version 1, processingState `VALID`, minOsVersion `16.0`, `usesNonExemptEncryption=false`.
+- [x] Create `appStoreReviewDetail`, attach build to version 1.0, submit with `reviewSubmissions`.
+  - Submission `f00c1c19-026d-4204-8799-20f6e7136627`, `submittedDate` `2026-12-20T21:21:05.618Z`; version and submission both `WAITING_FOR_REVIEW`.
+- [ ] Verify `READY_FOR_SALE` and public App Store URL. (Pending Apple review; public URL after approval: `https://apps.apple.com/app/id6849969251`.)
 
 > Notes: App record creation, App Privacy, availability, and internal testers are web-only (ASC API POST /v1/apps returns 403). Keywords must be ≤100 characters or the PATCH fails. `whatsNew` can return 409 while the version is PREPARE_FOR_SUBMISSION. Always create `appStoreReviewDetail` before adding the version to a `reviewSubmission`.
