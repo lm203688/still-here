@@ -174,7 +174,7 @@ All six store frames for each family are composed from real in-game captures at 
 - [x] iOS-only export preset.
 - [x] Godot test + three-size screenshot + store-frame CI workflow (`.github/workflows/ci.yml`), locally mirrored check.
 - [x] Create GitHub repo `lm203688/still-here`, push, enable GitHub Pages, verify 3 URLs return 200.
-  - Repo: `https://github.com/lm203688/still-here` (main `95a8cdf`); Pages: `https://lm203688.github.io/still-here/`, `/privacy.html`, `/support.html` — all HTTP 200.
+  - Repo: `https://github.com/lm203688/still-here` (release commit `95a8cdf`, docs `cf0ae65`); Pages: `https://lm203688.github.io/still-here/`, `/privacy.html`, `/support.html` — all HTTP 200.
   - GitHub CI run `50678299640` success (rules, playthrough, three-size stills, store frames); Pages run `50678306531` success.
 - [x] Add Xcode 27 / iOS 27 SDK archive-and-upload workflow (followdeck-ios pattern).
   - `lm203688/followdeck-ios/.github/workflows/stillhere-ios-archive.yml`; dry run `50680188532` success; signed upload run `50680845333` success (Xcode 27 / iOS 27 SDK, Godot 4.8).
