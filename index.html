@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Echoes: Still Here — a gentle memory-anchor puzzle for iPhone and iPad. Read a small clue, tap the next everyday object, thread the day back together. 36 memories, 6 rooms, paid once, offline, no ads.">
+<title>Echoes: Still Here</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root{--bg:#f7f3e9;--paper:#fffdf8;--soft:#f3ece2;--ink:#3a3335;--muted:#7d6f6c;--rose:#c9858d;--rose-dark:#b06f79;--sage:#7e9a7c;--gold:#d5a24f;--line:#ddd0c2;--deep:#2f2a2b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--rose-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .top{background:rgba(247,243,233,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:13px;padding-bottom:13px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;letter-spacing:.03em}
+  .brand img{width:44px;height:44px;border-radius:12px;display:block;border:1px solid var(--line)}
+  .nav{display:flex;gap:18px;font-size:14px;font-weight:700;flex-wrap:wrap}
+  .hero{padding:62px 0 50px;background:radial-gradient(circle at 84% 12%,rgba(126,154,124,.16),transparent 38%),radial-gradient(circle at 6% 74%,rgba(201,133,141,.14),transparent 42%)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:46px;align-items:center}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--sage);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(48px,9vw,88px);line-height:.92;margin:0 0 20px;font-weight:800;letter-spacing:-.04em}
+  h1 span{display:block}
+  h1 .accent{color:var(--rose)}
+  .lede{font-size:21px;line-height:1.42;color:var(--ink);max-width:28em;margin:0 0 16px;font-weight:600}
+  .body-copy{color:#5f5453;max-width:35em;margin:0 0 20px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+  .pills li{font-size:13px;font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--ink)}
+  .status{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:14px;padding:11px 15px}
+  .hero-art{position:relative;padding:12px 0 12px 12px}
+  .hero-art img{width:100%;height:auto;display:block;border-radius:28px;border:2px solid var(--rose);box-shadow:0 26px 64px rgba(80,58,48,.20)}
+  .bead{position:absolute;width:28px;height:28px;border-radius:50%;box-shadow:0 4px 12px rgba(80,58,48,.16)}
+  .bead.b1{top:-10px;right:26px;background:var(--rose)}
+  .bead.b2{top:12px;right:-8px;width:18px;height:18px;background:var(--sage)}
+  .bead.b3{bottom:-6px;left:22px;width:20px;height:20px;background:var(--gold)}
+  section{padding:56px 0}
+  .alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(30px,4.8vw,46px);line-height:1.07;letter-spacing:-.025em;margin:0 0 12px;font-weight:800}
+  .sub{color:var(--muted);max-width:46em;margin:0 0 30px}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:step}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 18px 18px;box-shadow:0 8px 24px rgba(80,58,48,.05)}
+  .step:before{counter-increment:step;content:counter(step,decimal-leading-zero);display:inline-block;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--rose);margin-bottom:10px}
+  .step h3{font-size:18px;line-height:1.25;margin:0 0 8px}
+  .step p{font-size:14px;line-height:1.58;color:var(--muted);margin:0}
+  .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+  .rule{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 15px;font-size:14px;font-weight:700}
+  .rule .v{font-variant-numeric:tabular-nums;color:var(--gold)}
+  .rule.good{border-color:rgba(126,154,124,.65)}
+  .rule.good .v{color:var(--sage)}
+  .rule.gentle .v{color:var(--rose-dark)}
+  .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+  .room{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--rose);border-radius:18px;padding:16px 17px}
+  .room:nth-child(2){border-top-color:var(--sage)}
+  .room:nth-child(3){border-top-color:var(--gold)}
+  .room:nth-child(4){border-top-color:#8297a3}
+  .room:nth-child(5){border-top-color:#b17f8d}
+  .room:nth-child(6){border-top-color:#7e9a7c}
+  .room .num{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--muted)}
+  .room h3{font-size:19px;margin:2px 0 4px}
+  .room p{font-size:13px;color:var(--muted);margin:0}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .shot{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(80,58,48,.06)}
+  .shot img{width:100%;height:auto;display:block}
+  .shot figcaption{padding:13px 16px 15px;font-size:14px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:26px 0 0;padding:0;list-style:none}
+  .features li{position:relative;padding-left:26px;color:#5f5453}
+  .features li:before{content:"";position:absolute;left:0;top:.52em;width:10px;height:10px;border-radius:50%;background:var(--rose)}
+  .features li:nth-child(2n):before{background:var(--sage)}
+  .features strong{color:var(--ink)}
+  .note{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sage);border-radius:18px;padding:18px 20px;margin-top:28px;font-size:14px;color:var(--muted)}
+  footer{background:#f0e8dc;color:var(--muted);padding:30px 0;font-size:13px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--rose-dark);font-weight:700}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-art{max-width:440px}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rules{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .brand span{display:none}
+    .steps,.shots,.features,.rooms{grid-template-columns:1fr}
+    .hero{padding-top:36px}
+    .nav{gap:12px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="Echoes: Still Here icon"><span>ECHOES : STILL HERE</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="#how">How it plays</a>
+      <a href="#rooms">Six rooms</a>
+      <a href="#shots">Screens</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Echoes / A gentle memory-anchor puzzle</p>
+        <h1><span>Still</span><span class="accent">Here</span></h1>
+        <p class="lede"><strong>Some things stay. Find what remains.</strong></p>
+        <p class="body-copy">Mira remembers her day in small pieces: a cup, a kettle, a key, a rose by the window. Each soft clue holds the order of a few ordinary things. Read it, tap the objects around the circle, and watch a gentle thread gather the day back together.</p>
+        <p class="body-copy">No timer. No fail screen. No rush. A wrong tap is only a small slip, and the thread always stays in place.</p>
+        <ul class="pills">
+          <li>36 small memories</li>
+          <li>6 quiet rooms</li>
+          <li>Paid once · $2.99</li>
+          <li>Offline</li>
+          <li>4+</li>
+        </ul>
+        <div class="status">In preparation for iPhone and iPad — not yet on the App Store.</div>
+      </div>
+      <div class="hero-art" aria-label="Echoes: Still Here title screen">
+        <img src="assets/title.png" alt="Echoes: Still Here title screen with a dusty rose, three memory beads on a thread, and ivory paper background.">
+        <span class="bead b1" aria-hidden="true"></span>
+        <span class="bead b2" aria-hidden="true"></span>
+        <span class="bead b3" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <p class="kicker">How it plays</p>
+      <h2>Read a small clue.<br>Anchor one thing at a time.</h2>
+      <p class="sub">Every memory is a short sequence of everyday objects. The clue tells you which comes first, next, and last. Tap them around the circular table in that order. That is the whole game — and it is enough.</p>
+      <div class="steps">
+        <div class="step"><h3>Read the clue</h3><p>A soft card names three to five objects in order. Words like first, then, after and before are the whole map.</p></div>
+        <div class="step"><h3>Tap the next memory</h3><p>Tap the matching object around the circle. Each correct tap adds a bead to the thread and lights the path from the centre.</p></div>
+        <div class="step"><h3>Slips stay gentle</h3><p>A wrong tap never resets the thread and never blocks you. It only counts as a slip toward the star rating for this memory.</p></div>
+        <div class="step"><h3>Watch the room fill</h3><p>Hold all six memories in a room to open the next one. Six rooms, thirty-six memories, and a garden that grows as you go.</p></div>
+      </div>
+      <div class="rules" aria-label="Star rules">
+        <div class="rule good"><span>ZERO SLIPS</span><span class="v">3 stars</span></div>
+        <div class="rule"><span>ONE OR TWO SLIPS</span><span class="v">2 stars</span></div>
+        <div class="rule gentle"><span>THREE OR MORE SLIPS</span><span class="v">1 star</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <div class="wrap">
+      <p class="kicker">Six quiet rooms</p>
+      <h2>A whole day, room by room.</h2>
+      <p class="sub">Each room contains six small memories about the same handful of ordinary things. The last room gathers a little of every earlier one.</p>
+      <div class="rooms">
+        <div class="room"><div class="num">ROOM 01</div><h3>Morning Table</h3><p>The day begins with small things. A cup. A kettle. Light on the sill.</p></div>
+        <div class="room"><div class="num">ROOM 02</div><h3>Hallway Light</h3><p>She stops, certain she came this way for something.</p></div>
+        <div class="room"><div class="num">ROOM 03</div><h3>Kitchen Hands</h3><p>Her hands remember what her mind lets go. They reach for the bowl.</p></div>
+        <div class="room"><div class="num">ROOM 04</div><h3>Front Door</h3><p>A letter waits by the mat. It has been waiting all morning.</p></div>
+        <div class="room"><div class="num">ROOM 05</div><h3>Evening Room</h3><p>The room grows blue. One by one, the objects come back.</p></div>
+        <div class="room"><div class="num">ROOM 06</div><h3>Still Here</h3><p>The day gathers around her like a garden. Nothing is lost; it is only resting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots" class="alt">
+    <div class="wrap">
+      <p class="kicker">Screens</p>
+      <h2>Soft cards. A circular table.<br>One slow thread.</h2>
+      <p class="sub">Six real screens from the game: the opening clue, a thread taking hold, gentle slips, the memory garden, and the ending after all thirty-six memories are held.</p>
+      <div class="shots">
+        <figure class="shot"><img src="store/iphone-01.png" alt="Level 1 with the first clue and six everyday objects around a circle" loading="lazy"><figcaption>She keeps losing the end of the day.</figcaption></figure>
+        <figure class="shot"><img src="store/iphone-02.png" alt="Two anchors placed on the circular board with a dusty rose thread" loading="lazy"><figcaption>Anchor one small thing at a time.</figcaption></figure>
+        <figure class="shot"><img src="store/iphone-03.png" alt="Level 6 with four of five anchors held and a crossing thread" loading="lazy"><figcaption>Read the clue. Thread the order.</figcaption></figure>
+        <figure class="shot"><img src="store/iphone-04.png" alt="Level 2 showing a gentle pink pulse after one wrong tap" loading="lazy"><figcaption>No timer. No fail. Only gentle slips.</figcaption></figure>
+        <figure class="shot"><img src="store/iphone-05.png" alt="Memory Garden with six room cards and a bead wreath" loading="lazy"><figcaption>Thirty-six memories. One thread.</figcaption></figure>
+        <figure class="shot"><img src="store/iphone-06.png" alt="Warm ending with the full 36-bead memory wreath and all 108 stars" loading="lazy"><figcaption>Tie the day back to the person you were.</figcaption></figure>
+      </div>
+      <ul class="features">
+        <li><strong>36 authored memories</strong> across six quiet rooms, each with its own clue, board arrangement and star result.</li>
+        <li><strong>Never a fail screen:</strong> a wrong tap leaves every placed anchor alone. Slips only decide 3, 2 or 1 star.</li>
+        <li><strong>A Daily Anchor</strong> selects one single memory for each date, drawn from the whole game with no progression needed.</li>
+        <li><strong>A garden that remembers:</strong> thirty-six beads around a rose fill in as you play; both endings are gentle and only appear after the whole day is held.</li>
+        <li><strong>Comfort options:</strong> optional sounds, High Contrast (black, white and bold yellow) and Reduce Motion; labels and check marks never rely on colour alone.</li>
+        <li><strong>Original procedural art:</strong> the rose, beads and all thirty-two everyday-object icons are drawn in code; no photos, real brands or real people appear.</li>
+        <li><strong>Paid once, no extras:</strong> no ads, no in-app purchases, no subscriptions, no accounts and no notifications.</li>
+        <li><strong>Fully offline and local:</strong> progress, stars and settings stay on your device. No tracking, analytics or network calls.</li>
+      </ul>
+      <div class="note"><strong>A gentle note:</strong> Echoes: Still Here is a work of fiction about memory, family and ordinary objects. It is not a medical tool and does not offer diagnosis, treatment or medical advice.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Echoes: Still Here. Made for iPhone and iPad.</span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
